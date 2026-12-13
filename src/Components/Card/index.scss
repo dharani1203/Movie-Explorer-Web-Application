@@ -1,0 +1,71 @@
+.Card {
+  width: 260px;
+  height: 490px;
+  background: var(--bg-surface); // ◄ Dynamic: #181818 in Dark / #ffffff in Light
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--text-primary);   // ◄ Dynamic: #ffffff in Dark / #000000 in Light
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--border-color); // Keeps cards structured cleanly against light canvas surfaces
+  transition: transform 0.25s ease, background 0.3s ease, color 0.3s ease;
+
+  // 💡 FORCE CURSOR HAND EFFECT ON HOVER
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  // Ensures that the link wrappers inherit the pointing cursor behavior
+  a {
+    cursor: pointer;
+    display: block;
+    width: 100%;
+  }
+
+  .Card-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    cursor: pointer; // Extra backup for the poster surface
+  }
+
+  .Card-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-grow: 1;
+    overflow: hidden;
+  }
+
+  .Card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary); // ◄ Dynamic: Pure Black (#000000) in Light Mode
+    margin: 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .Card-Description {
+    font-size: 0.85rem;
+    color: var(--text-secondary); // ◄ Dynamic: Clear Slate Gray (#475569) for high legibility in Light Mode
+    line-height: 1.5;
+    margin: 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

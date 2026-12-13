@@ -1,0 +1,33 @@
+// Append these definitions cleanly within your layout scope selectors:
+
+.actor-work-title {
+  color: var(--text-primary); // ◄ Dynamic: Pure Black (#000000) in Light Mode
+  padding: 2rem 2rem 0 2rem; 
+  margin: 0; 
+  font-size: 1.8rem;
+  transition: color 0.3s ease;
+}
+
+.no-movies-error {
+  color: var(--text-secondary); // ◄ Dynamic: High contrast slate gray in Light Mode
+  padding: 2rem;
+}
+
+// ◄ Clean alternative placeholder box when images are blank/loading
+.image-loading-placeholder {
+  width: 100%;
+  height: 320px; // Standard height match for your poster card dimensions
+  background: var(--bg-surface-light); // ◄ Dynamic: Soft light gray box in Light Mode
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px; // Match card boundary profiles
+  transition: background 0.3s ease;
+  
+  span {
+    color: var(--text-secondary); // ◄ Dynamic text tracking visibility
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+}

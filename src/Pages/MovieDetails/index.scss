@@ -1,0 +1,285 @@
+// Theme Variables (Matching your Card design) - REMAIN IMMUTABLE
+$bg-main: #141414;
+$bg-surface: #181818; // Match Card background
+$bg-surface-light: #222222; 
+$text-primary: #ffffff;
+$text-secondary: #aaaaaa;
+$text-muted: #cccccc;
+$border-color: #333333;
+$radius: 10px; // Match Card border-radius
+
+.movie-details-page {
+  // 💡 DYNAMIC TRANSITION SETUP: Reads variables cleanly across shifts
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-family: sans-serif; // Ensures baseline match
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  .watch-trailer-btn {
+    background-color: #ff2b36; // Highlight red action color remains untouched
+    color: #ffffff;            // Text stays white inside the red block for layout visibility
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: $radius;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background-color: #e0222c;
+    }
+  }
+
+  // ◄ Trailer Modal Layout Structure
+  .trailer-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85); // Stays dark always for theatrical mood context
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+
+  .trailer-modal-content {
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    background-color: var(--bg-surface); // Swaps with background theme variations
+    border: 1px solid var(--border-color);
+    border-radius: $radius;
+    overflow: visible;
+
+    .modal-close-btn {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #ffffff; // Keep visible against black screen drop
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+
+      &:hover {
+        color: #ff2b36;
+      }
+    }
+
+    .trailer-iframe {
+      width: 100%;
+      height: 100%;
+      border-radius: $radius;
+      display: block;
+    }
+  }
+
+  .movie-cast-section {
+    h3 {
+      margin-top: 30px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--border-color); // Dynamic divider color
+      padding-bottom: 5px;
+      font-size: 1.3rem;
+    }
+
+    .cast-container {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      justify-content: center;
+      align-items: center;
+
+      .cast-card {
+        background: var(--bg-surface); // Dynamic background card body surfaces
+        border: 1px solid var(--border-color);
+        border-radius: $radius;
+        padding: 10px;
+        text-align: center;
+        width: 120px;
+        flex-shrink: 0;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+
+        img {
+          width: 100%;
+          height: 140px;
+          object-fit: cover;
+          border-radius: 6px;
+          margin-bottom: 8px;
+        }
+
+        .no-profile {
+          height: 140px;
+          background: var(--bg-surface-light); // Dynamic surface track color
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.8rem;
+          color: var(--text-secondary); // Dynamic placeholder text tracking
+          border-radius: 6px;
+          margin-bottom: 8px;
+        }
+
+        .actor-name {
+          font-size: 0.85rem;
+          font-weight: bold;
+          margin: 0 0 4px 0;
+          color: var(--text-primary); // Pure Black (#000000) in Light Mode
+        }
+
+        .character-name {
+          font-size: 0.75rem;
+          color: var(--text-secondary); // Darker slate grey for structural legibility
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .movie-backdrop {
+    height: 45vh;
+    background-size: cover;
+    background-position: center top;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    padding: 20px;
+
+    .back-btn {
+      background: rgba(0, 0, 0, 0.6); // Retains layout transparency mix
+      color: #ffffff;                 // Solid white for clean text layout tracking
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px; 
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background: #ffffff;
+        color: #000000;
+      }
+    }
+  }
+
+  .movie-details-container {
+  
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-bottom: 50px;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+
+
+    .movie-poster-side {
+      img.details-poster {
+        width: 280px; 
+        border-radius: $radius; 
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        object-fit: cover;
+      }
+    }
+
+    .movie-info-side {
+      flex: 1;
+
+      .movie-title {
+        font-size: 2.2rem; 
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: var(--text-primary); // Pure Black (#000000) in Light Mode
+
+        .movie-year {
+          color: var(--text-secondary); 
+          font-weight: 300;
+        }
+      }
+
+      .movie-tagline {
+        font-style: italic;
+        color: var(--text-secondary); // Shifted cleanly to secondary variable visibility thresholds
+        margin-bottom: 20px;
+      }
+
+      .movie-meta {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+        font-size: 1rem;
+        color: var(--text-secondary);
+      }
+
+      .movie-genres {
+        .genre-badge {
+          background: var(--bg-surface); 
+          border: 1px solid var(--border-color);
+          padding: 5px 12px;
+          border-radius: 15px;
+          font-size: 0.85rem;
+          margin-right: 10px;
+          display: inline-block;
+          color: var(--text-primary);
+        }
+      }
+
+      .movie-overview-section {
+        h3 {
+          margin-top: 30px;
+          margin-bottom: 10px;
+          border-bottom: 1px solid var(--border-color);
+          padding-bottom: 5px;
+          font-size: 1.3rem; 
+        }
+
+        .movie-overview {
+          line-height: 1.6;
+          color: var(--text-secondary); 
+          font-size: 0.95rem; 
+        }
+      }
+
+      .movie-extra-details {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 30px;
+        background: var(--bg-surface); 
+        padding: 16px; 
+        border-radius: $radius;
+        border: 1px solid var(--border-color);
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+
+        div {
+          font-size: 0.9rem;
+          color: var(--text-secondary);
+
+          strong {
+            color: var(--text-primary); // Main labels snap to dark black in light mode
+            display: block;
+            margin-bottom: 2px;
+          }
+        }
+      }
+    }
+  }
+
+  // Common UI State Indicators
+  .loading-container, 
+  .error-container {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--text-primary);
+    background-color: var(--bg-main);
+  }
+}

@@ -1,0 +1,254 @@
+$theme-accent: #e50914;
+
+body {
+  --bg-main: #181818;
+  --bg-surface: #181818;
+  --bg-surface-light: #222222;
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --border-color: transparent;
+
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  margin: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.light-mode {
+  --bg-main: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-light: #e2e8f0;
+  --text-primary: #000000;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+}
+
+.navbar {
+  display: flex;
+  
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background 0.3s, color 0.3s;
+}
+
+.navbar__logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  cursor: pointer;
+
+  span {
+    color: $theme-accent;
+  }
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+
+    &:hover {
+      color: $theme-accent;
+    }
+  }
+}
+
+.navbar__right-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar__search {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface-light);
+  border-radius: 25px;
+  overflow: hidden;
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    width: 220px;
+
+    &::placeholder {
+      color: var(--text-secondary);
+    }
+  }
+
+  button {
+    border: none;
+    background: $theme-accent;
+    color: white;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+
+    &:hover {
+      background: #b20710;
+    }
+  }
+}
+
+.navbar__menu-container {
+  position: relative;
+
+  .navbar__menu-btn {
+    background: $theme-accent;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s;
+
+    &:hover {
+      background: #b20710;
+    }
+  }
+
+  .navbar__dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    width: 150px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .dropdown-item {
+      padding: 0.75rem 1rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: var(--bg-surface-light);
+      }
+
+      &.logout-action:hover {
+        background: rgba($theme-accent, 0.15);
+        color: #ff2b36;
+      }
+    }
+
+    .dropdown-divider {
+      border: 0;
+      border-top: 1px solid var(--bg-surface-light);
+      margin: 0;
+    }
+  }
+}
+
+.footer {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  padding: 3rem 2rem 1rem;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer__top {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+
+    span {
+      color: #e50914;
+    }
+  }
+
+  p {
+    color: var(--text-secondary);
+  }
+}
+
+.footer__links,
+.footer__social {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #e50914;
+    }
+  }
+}
+
+.footer__bottom {
+  text-align: center;
+  padding-top: 1rem;
+
+  p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .navbar__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .navbar__right-container {
+    width: 100%;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .navbar__search {
+    flex-grow: 1;
+
+    input {
+      width: 100%;
+    }
+  }
+}

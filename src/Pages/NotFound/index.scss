@@ -1,0 +1,60 @@
+$theme-accent: #e50914; // Matching FilmSphere branding red
+$bg-main: #141414;
+
+.not-found-page {
+  background-color: var(--bg-main); // ◄ Dynamic background switch
+  color: var(--text-primary);        // ◄ Dynamic text color swap
+  height: 80vh; // Leaves room for navbar and footer layouts
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 0 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  .not-found-content {
+    max-width: 500px;
+
+    .error-code {
+      font-size: 8rem;
+      font-weight: 900;
+      color: $theme-accent; // Branding red remains constant across both modes
+      margin: 0;
+      line-height: 1;
+      letter-spacing: 2px;
+      text-shadow: 0px 5px 20px rgba(229, 9, 20, 0.3);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 15px 0;
+      font-weight: 700;
+      color: var(--text-primary); // ◄ Dynamic heading text matches theme
+    }
+
+    p {
+      color: var(--text-secondary); // ◄ Dynamic: Gray description text updates cleanly
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .home-btn {
+      background-color: $theme-accent;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+
+      &:hover {
+        background-color: #b20710;
+        transform: scale(1.05);
+      }
+    }
+  }
+}
